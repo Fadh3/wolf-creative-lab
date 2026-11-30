@@ -244,6 +244,9 @@
   const loop = $('#scroll-loop');
   loop.addEventListener('animationiteration', scheduleScrollUpdate);
   updateScrollItems();
+  // Recalculate item opacity continuously while the CSS loop moves, even when the page itself is idle.
+  const followAutoScroll = () => { updateScrollItems(); requestAnimationFrame(followAutoScroll); };
+  requestAnimationFrame(followAutoScroll);
 
   // Direction-aware editorial typing. Scrolling down types; scrolling up deletes.
   const copy = 'The language of design is never static. It evolves with every movement, every decision, and every interaction.';
