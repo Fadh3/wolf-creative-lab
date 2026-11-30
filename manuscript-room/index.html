@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta name="description" content="Manuscript Room — a quiet writing space by Wolf's Creative Lab.">
+  <title>Manuscript Room — WCL.</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./editor.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="../" aria-label="Wolf's Creative Lab home">WCL<span>.</span></a>
+    <div class="topbar-context">MANUSCRIPT ROOM</div>
+    <a class="back-link" href="../">Back to WCL <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="workspace">
+    <section class="editor-shell" aria-label="Manuscript editor">
+      <div class="editor-heading">
+        <p class="eyebrow">WRITING SPACE <span> / </span> 001</p>
+        <div class="save-state" id="save-state" role="status" aria-live="polite">
+          <span class="save-dot"></span><span id="save-label">Saved locally</span>
+        </div>
+      </div>
+
+      <input
+        class="document-title"
+        id="document-title"
+        type="text"
+        maxlength="160"
+        placeholder="Untitled manuscript"
+        aria-label="Document title"
+        autocomplete="off"
+      >
+
+      <textarea
+        class="writing-area"
+        id="writing-area"
+        placeholder="Start writing..."
+        aria-label="Manuscript content"
+        spellcheck="true"
+      ></textarea>
+
+      <footer class="editor-footer">
+        <span id="word-count">0 words</span>
+        <span class="footer-divider">·</span>
+        <span id="character-count">0 characters</span>
+        <span class="footer-note">Your writing stays in this browser</span>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
