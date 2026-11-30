@@ -169,7 +169,8 @@
         <div class="blueprint-inner">
           <div class="blueprint-meta"><span>DOCUMENT / 001</span><span>FIELD NOTES</span></div>
           <div class="blueprint-title">The architecture<br>of an idea<span class="sage">.</span></div>
-          <div class="terminal card-terminal" id="card-terminal" aria-label="Automatically typed document preview"></div>
+          <div class="terminal card-terminal" id="card-terminal" aria-hidden="true"></div>
+          <p class="visually-hidden">Preview text: Observing structure, defining the concept, connecting the elements, and building an experience.</p>
           <div class="blueprint-wire"><span>DOCUMENT STATUS</span><span>OPEN / READY ↗</span></div>
         </div>
         <div class="card-entry"><span>ENTER DOCUMENT / SCROLL EXPERIENCE</span><span aria-hidden="true">↗</span></div>
@@ -318,6 +319,7 @@
   loop.addEventListener('animationiteration', updateScrollItems);
   window.addEventListener('resize', updateScrollItems);
   updateScrollItems();
+  syncScrollMotion();
 
   // Editorial typing is active only while the editor is visible and the user is scrolling.
   const copy = 'The language of design is never static. It evolves with every movement, every decision, and every interaction.';
