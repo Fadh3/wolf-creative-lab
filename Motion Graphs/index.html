@@ -20,8 +20,8 @@
     .top-meta{color:var(--muted)}
     .hero{position:relative;isolation:isolate;min-height:650px;padding:clamp(80px,13vw,170px) clamp(24px,9vw,130px) 55px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;border-bottom:1px solid var(--line)}
     .particle-field{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-    .particle{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);background:#111410;border:1px solid #91a98c;opacity:0;animation:particle-wipe var(--duration) linear infinite;animation-delay:var(--delay)}
-    @keyframes particle-wipe{0%,100%{background:#111410;opacity:.015}28%{background:#111410;opacity:.035}47%{background:#91a98c;opacity:.15}65%{background:#b5c8a9;opacity:.075}84%{background:#111410;opacity:.02}}
+    .particle{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);background:#111410;border:1px solid #91a98c;opacity:0;animation:particle-wipe 8.5s linear infinite;animation-delay:var(--delay)}
+    @keyframes particle-wipe{0%,100%{background:#111410;opacity:.015}24%{background:#91a98c;opacity:.11}39%{background:#b5c8a9;opacity:.22}54%{background:#91a98c;opacity:.12}72%{background:#111410;opacity:.025}}
     .eyebrow{font-size:10px;letter-spacing:2.7px;color:var(--muted);text-transform:uppercase}
     .hero h1{font-size:clamp(64px,12.5vw,170px);line-height:.82;letter-spacing:-.09em;margin:38px 0 30px;font-weight:850;position:relative;z-index:1}
     .hero-line{display:block;overflow:hidden;padding-bottom:.12em}
@@ -31,7 +31,7 @@
     @keyframes stagger-up{to{opacity:1;transform:translateY(0)}}
     .morph-trigger{cursor:pointer;user-select:none;transition:color .35s;display:inline-block;transform-origin:left center}
     .morph-trigger:hover,.morph-trigger:focus-visible{color:var(--sage-light);outline:none}
-    .morph-trigger.is-morphing{animation:kinetic-morph .85s cubic-bezier(.2,.85,.25,1)}
+    .hero-word.morph-trigger.is-morphing{opacity:1;transform:none;animation:kinetic-morph .85s cubic-bezier(.2,.85,.25,1) 0s both}
     @keyframes kinetic-morph{0%{transform:skewX(-9deg) scaleX(.83);letter-spacing:-.11em}45%{transform:skewX(4deg) scaleX(1.045);letter-spacing:-.035em}72%{transform:skewX(-1deg) scaleX(.99)}100%{transform:none;letter-spacing:-.075em}}
     .hero-description{font-size:13px;line-height:1.8;color:var(--muted);max-width:390px}
     .hero-foot{display:flex;justify-content:space-between;gap:20px;margin-top:55px;font-size:9px;letter-spacing:1.8px;color:var(--muted)}
@@ -42,13 +42,16 @@
     .section-copy{font-size:13px;line-height:1.8;color:var(--muted);max-width:520px;margin:18px 0 0}
     .scroll-window{height:330px;overflow:hidden;margin-top:40px;position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);mask-image:linear-gradient(transparent,black 12%,black 88%,transparent)}
     .scroll-loop{animation:vertical-loop 16s linear infinite}
-    .scroll-loop:hover{animation-play-state:paused}
+    .scroll-loop.is-paused{animation-play-state:paused}
     @keyframes vertical-loop{to{transform:translateY(-50%)}}
     .scroll-item{height:110px;padding:0 8px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16;gap:15px}
-    .scroll-item strong{font-size:clamp(30px,5vw,64px);letter-spacing:-.065em;opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+    .scroll-item strong{font-size:clamp(30px,5vw,64px);letter-spacing:-.065em;opacity:0;transform:translateY(22px);will-change:opacity,transform}
     .scroll-item.visible strong{opacity:1;transform:translateY(0)}
     .scroll-item small{font-size:9px;letter-spacing:2px;color:var(--sage);white-space:nowrap}
-    .scroll-note{display:flex;justify-content:space-between;margin-top:14px;color:var(--muted);font-size:9px;letter-spacing:1.5px}
+    .scroll-note{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;color:var(--muted);font-size:9px;letter-spacing:1.5px}
+    .motion-control{padding:9px 12px;border:1px solid var(--line);background:transparent;color:var(--sage-light);font-size:9px;letter-spacing:1px;cursor:pointer}
+    .motion-control:hover,.motion-control:focus-visible{border-color:var(--sage);background:#91a98c12;outline:none}
+    .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
     .editorial-box{margin-top:35px;padding:25px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
     .editorial-label{font-size:9px;letter-spacing:2px;color:var(--sage);margin-bottom:22px}
     .editorial-output{font-size:clamp(20px,3.3vw,34px);line-height:1.5;letter-spacing:-.035em;min-height:145px;max-width:850px}
@@ -58,18 +61,23 @@
     .toggle-list{display:grid;gap:10px;margin-top:35px;max-width:650px}
     .toggle-row{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:18px;border:1px solid var(--line);background:transparent;border-radius:3px;transition:background .25s,border-color .25s;cursor:pointer}
     .toggle-row:hover,.toggle-row:focus-visible{background:#91a98c12;border-color:var(--sage);outline:none}
+    .motion-feedback-off .toggle-row{transition:none}
+    .motion-feedback-off .toggle-row:hover,.motion-feedback-off .toggle-row:focus-visible{background:transparent;border-color:var(--line)}
+    .motion-feedback-off .blueprint-card{transition:none}
     .toggle-title{font-size:13px;font-weight:650}.toggle-sub{display:block;color:var(--muted);font-size:11px;margin-top:5px}
     .switch{width:43px;height:24px;border-radius:30px;background:#3a4039;position:relative;transition:background .25s;flex:none}
     .switch:after{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#d7dbd2;transition:transform .25s,background .25s}
     .toggle-row[aria-checked=true] .switch{background:var(--sage)}
     .toggle-row[aria-checked=true] .switch:after{transform:translateX(19px);background:#182018}
     .card-section{padding-bottom:110px}
-    .blueprint-card{display:block;width:min(100%,720px);padding:0;border:1px solid #84917f;background:var(--blueprint);color:#f0f1ec;text-align:left;cursor:pointer;margin-top:38px;transition:transform .3s,border-color .3s}
+    .blueprint-card{display:block;width:min(100%,720px);padding:0;border:1px solid #84917f;background:var(--blueprint);color:#f0f1ec;text-align:left;text-decoration:none;margin-top:38px;transition:transform .3s,border-color .3s}
     .blueprint-card:hover,.blueprint-card:focus-visible{transform:translateY(-5px);border-color:var(--sage-light);outline:none}
     .blueprint-inner{padding:clamp(20px,4vw,38px);min-height:270px;position:relative;background-image:linear-gradient(#c7d2c018 1px,transparent 1px),linear-gradient(90deg,#c7d2c018 1px,transparent 1px);background-size:22px 22px}
     .blueprint-meta{display:flex;justify-content:space-between;gap:12px;color:#b4c2ad;font:9px ui-monospace,monospace;letter-spacing:1.5px}
     .blueprint-title{font-size:clamp(29px,5vw,49px);line-height:.98;letter-spacing:-.065em;font-weight:750;margin:45px 0 18px}
     .terminal{font:11px/1.9 ui-monospace,monospace;color:#d1d8cc;min-height:80px;white-space:pre-wrap}
+    .card-terminal{height:78px;min-height:78px;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+    .card-terminal::-webkit-scrollbar{display:none}
     .blueprint-wire{border:1px solid #a5b39c55;padding:11px;margin-top:18px;display:flex;justify-content:space-between;gap:10px;color:#c1cbbb;font:9px ui-monospace,monospace;letter-spacing:1px}
     .card-entry{background:var(--sage);color:#101810;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:750;letter-spacing:1.2px}
     .card-entry span:last-child{font-size:17px;transition:transform .25s}
@@ -78,14 +86,15 @@
     .footer{padding:28px clamp(24px,9vw,130px);display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:9px;letter-spacing:1.5px}
     .page-transition{position:fixed;inset:0;z-index:1000;pointer-events:none;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(8,1fr);visibility:hidden}
     .page-transition span{background:var(--sage);opacity:0;transform:scale(.08);transform-origin:center}
-    .page-transition.cover{visibility:visible}
-    .page-transition.cover span{animation:block-cover .46s ease-in forwards}
-    .page-transition.reveal span{animation:block-reveal .4s ease-out forwards}
+    .page-transition.cover,.page-transition.reveal{visibility:visible}
+    .page-transition.cover span{animation:block-cover .46s ease-in both}
+    .page-transition.reveal span{animation:block-reveal .4s ease-out both}
     @keyframes block-cover{0%{opacity:0;transform:scale(.08)}100%{opacity:1;transform:scale(1)}}
     @keyframes block-reveal{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.08)}}
     .document-page{display:none;min-height:75vh;padding:clamp(70px,12vw,150px) clamp(24px,9vw,130px);background:#171c17}
     .document-page.active{display:block}
     .document-page h2{font-size:clamp(48px,9vw,105px);line-height:.9;letter-spacing:-.08em;margin:30px 0}
+    .document-page h2:focus{outline:2px solid var(--sage);outline-offset:8px}
     .document-panel{max-width:720px;padding:25px;border:1px solid #8b9884;background-color:#090b0a;background-image:linear-gradient(#c7d2c018 1px,transparent 1px),linear-gradient(90deg,#c7d2c018 1px,transparent 1px);background-size:22px 22px}
     .document-panel .terminal{min-height:150px}
     .back-button{margin-top:35px;padding:12px 16px;background:transparent;border:1px solid var(--sage);color:var(--sage-light);font-size:10px;letter-spacing:1px;cursor:pointer}
@@ -114,7 +123,7 @@
       <div class="section-index">01 / CONTINUOUS VERTICAL MOTION</div>
       <h2 class="section-heading">Movement has<br><em>its own rhythm.</em></h2>
       <p class="section-copy">The vertical sequence runs automatically. Each line fades in as it enters the viewport and fades back to zero as it leaves. The duplicated sequence creates an infinite loop.</p>
-      <div class="scroll-window" aria-label="Automatically scrolling text sequence">
+      <div class="scroll-window" aria-hidden="true">
         <div class="scroll-loop" id="scroll-loop">
           <div class="scroll-item"><strong>Structure.</strong><small>01 / FORM</small></div>
           <div class="scroll-item"><strong>Expression.</strong><small>02 / FEELING</small></div>
@@ -126,7 +135,8 @@
           <div class="scroll-item"><strong>Movement.</strong><small>04 / MOTION</small></div>
         </div>
       </div>
-      <div class="scroll-note"><span>INFINITE VERTICAL LOOP</span><span class="sage">AUTO / NO MANUAL SCROLL REQUIRED</span></div>
+      <p class="visually-hidden">The sequence reads: Structure, Expression, Intention, Movement.</p>
+      <div class="scroll-note"><span>INFINITE VERTICAL LOOP</span><button class="motion-control" id="pause-scroll" type="button" aria-pressed="false">PAUSE AUTO MOTION</button></div>
     </section>
 
     <section class="section">
@@ -135,7 +145,8 @@
       <p class="section-copy">The cursor types while the page moves downward and deletes while the page moves upward. The text is intentionally restrained so the motion remains legible.</p>
       <div class="editorial-box">
         <div class="editorial-label">DIRECTIONAL TYPE / LIVE</div>
-        <div class="editorial-output" id="editorial-output" aria-live="polite">The language of design<span class="typing-cursor" aria-hidden="true"></span></div>
+        <div class="editorial-output" id="editorial-output" aria-hidden="true"><span class="typing-cursor"></span></div>
+        <p class="visually-hidden">The language of design is never static. It evolves with every movement, every decision, and every interaction.</p>
         <div class="editorial-state"><span id="typing-status">READY / SCROLL DOWN TO TYPE</span><span>↓ TYPE &nbsp; / &nbsp; ↑ DELETE</span></div>
       </div>
     </section>
@@ -145,8 +156,8 @@
       <h2 class="section-heading">Small actions.<br><em>Clear feedback.</em></h2>
       <p class="section-copy">Toggle controls respond to hover, focus, and activation. Sage green is reserved for active and interactive states.</p>
       <div class="toggle-list">
-        <button class="toggle-row" type="button" role="switch" aria-checked="false"><span><span class="toggle-title">Motion response</span><span class="toggle-sub">Hover and activation feedback</span></span><span class="switch" aria-hidden="true"></span></button>
-        <button class="toggle-row" type="button" role="switch" aria-checked="true"><span><span class="toggle-title">Ambient layer</span><span class="toggle-sub">Subtle particle atmosphere</span></span><span class="switch" aria-hidden="true"></span></button>
+        <button class="toggle-row" type="button" role="switch" data-toggle="feedback" aria-checked="true"><span><span class="toggle-title">Motion feedback</span><span class="toggle-sub">Enable interactive hover transitions</span></span><span class="switch" aria-hidden="true"></span></button>
+        <button class="toggle-row" type="button" role="switch" data-toggle="ambient" aria-checked="true"><span><span class="toggle-title">Ambient particles</span><span class="toggle-sub">Show or hide the fixed hero blocks</span></span><span class="switch" aria-hidden="true"></span></button>
       </div>
     </section>
 
@@ -154,22 +165,22 @@
       <div class="section-index">04 / INTERACTIVE DOCUMENT</div>
       <h2 class="section-heading">A space to<br><em>enter.</em></h2>
       <p class="section-copy">One dedicated card uses a monochrome blueprint treatment. The rest of the page keeps its dark neutral surface and sage accents.</p>
-      <button class="blueprint-card" id="open-document" type="button" aria-label="Enter the blueprint document">
+      <a class="blueprint-card" id="open-document" href="#document" aria-label="Enter the blueprint document">
         <div class="blueprint-inner">
           <div class="blueprint-meta"><span>DOCUMENT / 001</span><span>FIELD NOTES</span></div>
           <div class="blueprint-title">The architecture<br>of an idea<span class="sage">.</span></div>
-          <div class="terminal" id="card-terminal" aria-label="Automatically typed document preview"></div>
+          <div class="terminal card-terminal" id="card-terminal" aria-label="Automatically typed document preview"></div>
           <div class="blueprint-wire"><span>DOCUMENT STATUS</span><span>OPEN / READY ↗</span></div>
         </div>
         <div class="card-entry"><span>ENTER DOCUMENT / SCROLL EXPERIENCE</span><span aria-hidden="true">↗</span></div>
-      </button>
+      </a>
       <p class="entry-caption">THIS CARD IS AN ENTRY POINT — TAP TO OPEN THE DOCUMENT.</p>
     </section>
   </main>
 
   <section class="document-page" id="document-page" aria-label="Blueprint document page">
     <div class="section-index">DOCUMENT / 001 — BLUEPRINT MODE</div>
-    <h2>The architecture<br>of an idea.</h2>
+    <h2 id="document-heading" tabindex="-1">The architecture<br>of an idea.</h2>
     <div class="document-panel">
       <div class="blueprint-meta"><span>FIELD NOTES / 001</span><span>READING VIEW</span></div>
       <div class="terminal" id="document-terminal"></div>
