@@ -22,7 +22,21 @@ WCL combines:
 1. A creative studio presence.
 2. A portfolio that presents selected work.
 3. An editorial space for articles, stories, and creative writing.
-4. A self-managed publishing system.
+4. A focused writing workspace called **Manuscript Room**.
+5. A self-managed publishing system.
+
+### Manuscript Room
+
+Manuscript Room is a dedicated writing page within WCL. Its first version is intentionally focused on the act of writing, with a quiet editor inspired by the simplicity of Obsidian's writing experience.
+
+Initial product decisions:
+- Plain writing editor with a document title field.
+- Minimal interface consistent with WCL's editorial visual language.
+- No properties sidebar, metadata panels, folder tree, tags, backlinks, graph view, or rich-text toolbar in the initial version.
+- Local browser autosave is the current prototype persistence method.
+- Cloud sync, multi-document management, and publishing integration are later decisions, not assumed features of the current prototype.
+
+Manuscript Room is a distinct writing surface. It may later connect to WCL's editorial publishing workflow, but drafting and publishing remain separate actions.
 
 ## Content integrity
 
@@ -43,6 +57,8 @@ The website owner must be able to manage the website without changing source cod
 - Preview drafts before publishing.
 - Manage reusable templates and component definitions.
 - Review changes and publication state.
+
+The Manuscript Room writing surface should remain lightweight and should not inherit the full complexity of the CMS interface.
 
 ## Design system principles
 
