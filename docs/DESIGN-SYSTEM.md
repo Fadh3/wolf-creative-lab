@@ -1,6 +1,6 @@
 # WCL Design System — Modern Studio
 
-**Status:** Design direction documented; visual mockups and implementation pending.
+**Status:** First-pass implementation committed to the public homepage and Manuscript Room. Browser visual, responsive, accessibility, and functional QA remain pending.
 
 ## 1. Art direction
 - Direction: Modern Studio.
