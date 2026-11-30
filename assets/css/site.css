@@ -206,3 +206,57 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* Manuscript Room homepage entry */
+.manuscript-section { padding: 38px 0 96px; }
+.manuscript-inner { position: relative; }
+.manuscript-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.manuscript-content {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  align-items: end;
+  gap: 48px;
+  padding: 64px 0 54px;
+}
+.manuscript-content h2 {
+  margin: 0 0 24px;
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 82px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -2.5px;
+}
+.manuscript-content p {
+  max-width: 410px;
+  margin: 0;
+  color: var(--body);
+  font-size: 13px;
+  line-height: 1.9;
+}
+.manuscript-cta {
+  min-height: 76px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border: 1px solid #cfd1c9;
+  color: var(--ink);
+  font-size: 12px;
+  text-decoration: none;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+.manuscript-cta:hover { background: #eeefeb; border-color: #aeb0a8; }
+.manuscript-cta-arrow { font-size: 18px; }
+.manuscript-index {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+@media (max-width: 700px) {
+  .manuscript-section { padding: 30px 0 76px; }
+  .manuscript-content { grid-template-columns: 1fr; gap: 32px; padding: 52px 0 36px; }
+  .manuscript-content h2 { font-size: clamp(46px, 12vw, 64px); }
+  .manuscript-cta { min-height: 68px; }
+}
