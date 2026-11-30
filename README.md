@@ -12,7 +12,7 @@ Wolf's Creative Lab is a hybrid creative studio and portfolio platform. This rep
 - WCL public site shell and responsive navigation are in the repository.
 - Manuscript Room v0.1 is integrated into the WCL navigation. It supports plain-text drafting, local autosave, and word/character counts.
 - Admin UI, authentication screens, media library UI, visual page builder, and public CMS renderer remain implementation milestones.
-- Modern Studio design direction is documented; final visual exploration and implementation are pending review.
+- Modern Studio first-pass UI is implemented in the public homepage and Manuscript Room: Geist/Open Sauce typography, Sage Green + neutral Chalk Dark + Cream White tokens, side/corner gradients, responsive minimal header, and persistent Light/Dark toggle. Browser visual and functional QA remain pending.
 
 ## Product direction
 | Area | Decision |
