@@ -78,6 +78,7 @@ a { color: inherit; }
   gap: 28px;
   max-width: 760px;
 }
+.hero-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 .hero-description {
   max-width: 310px;
   margin: 0;
