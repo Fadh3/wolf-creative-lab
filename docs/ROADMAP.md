@@ -46,11 +46,13 @@
 - [x] Add local browser autosave.
 - [x] Add word and character counts.
 - [x] Apply responsive, minimalist WCL styling.
-- [ ] Integrate the page into the shared WCL navigation/site shell.
+- [x] Integrate the page into the shared WCL navigation/site shell.
 - [ ] Decide and implement multi-document storage.
 - [ ] Evaluate authenticated cloud persistence after the auth foundation is complete.
 
 ## Stage 5 — Public renderer
+- [x] Create the initial public WCL homepage and shared responsive site shell.
+- [ ] Replace placeholder sections with CMS-driven content.
 - [ ] Render published pages from CMS data.
 - [ ] Render published posts and projects.
 - [ ] Resolve media references.
