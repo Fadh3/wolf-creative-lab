@@ -399,23 +399,52 @@
     });
   });
 
-  // Typewriter preview inside the single blueprint card; auto-scrolls when content grows.
+  // Typewriter preview inside the single blueprint card; the preview has a real scroll container.
   const previewText = '> Observing structure...\n> Defining the concept...\n> Connecting the elements...\n> Building an experience.';
   const preview = $('#card-terminal');
   let previewIndex = 0;
+  let previewTimer = null;
+  let previewActive = true;
   const typePreview = () => {
+    if (!previewActive || document.hidden) return;
+    if (reducedMotion) {
+      preview.textContent = previewText;
+      preview.scrollTop = preview.scrollHeight;
+      return;
+    }
     if (previewIndex < previewText.length) {
       preview.textContent = previewText.slice(0, ++previewIndex);
       preview.scrollTop = preview.scrollHeight;
-      window.setTimeout(typePreview, 36);
+      previewTimer = window.setTimeout(typePreview, 36);
     } else {
-      window.setTimeout(() => { previewIndex = 0; preview.textContent = ''; typePreview(); }, 1900);
+      previewTimer = window.setTimeout(() => {
+        previewIndex = 0;
+        preview.textContent = '';
+        typePreview();
+      }, 1900);
     }
+  };
+  const startPreview = () => {
+    window.clearTimeout(previewTimer);
+    previewActive = true;
+    if (reducedMotion) {
+      preview.textContent = previewText;
+      preview.scrollTop = preview.scrollHeight;
+    } else {
+      previewIndex = 0;
+      preview.textContent = '';
+      typePreview();
+    }
+  };
+  const stopPreview = () => {
+    previewActive = false;
+    window.clearTimeout(previewTimer);
+    previewTimer = null;
   };
   typePreview();
 
-  // Micro-block page transition.
-  const transition = $('#page-transition');
+  // Micro-block transition: cover fully completes before content swaps; reveal completes before cleanup.
+  const transition = document.getElementById('page-transition');
   for (let i = 0; i < 96; i += 1) {
     const tile = document.createElement('span');
     tile.style.animationDelay = ((i % 12) * .012 + Math.floor(i / 12) * .009) + 's';
@@ -424,20 +453,34 @@
   let transitioning = false;
   const home = $('#home-page');
   const documentPage = $('#document-page');
+  const documentHeading = $('#document-heading');
+  const cardLink = $('#open-document');
+  const originalTitle = document.title;
+  const COVER_COMPLETE_MS = 690;
+  const REVEAL_COMPLETE_MS = 650;
+
   const runTransition = (callback) => {
     if (transitioning) return;
+    if (reducedMotion) {
+      callback();
+      return;
+    }
     transitioning = true;
     transition.classList.remove('cover', 'reveal');
     void transition.offsetWidth;
     transition.classList.add('cover');
+
     window.setTimeout(() => {
+      transition.classList.remove('cover');
       callback();
+      void transition.offsetWidth;
       transition.classList.add('reveal');
-    }, 520);
+    }, COVER_COMPLETE_MS);
+
     window.setTimeout(() => {
       transition.classList.remove('cover', 'reveal');
       transitioning = false;
-    }, 1080);
+    }, COVER_COMPLETE_MS + REVEAL_COMPLETE_MS);
   };
 
   const documentText = '> DOCUMENT OPEN\n> Reading field notes...\n> A concept becomes structure.\n> Structure becomes experience.';
@@ -445,7 +488,11 @@
   let documentIndex = 0;
   let documentTimer = null;
   const typeDocument = () => {
-    if (!documentPage.classList.contains('active')) return;
+    if (!documentPage.classList.contains('active') || document.hidden) return;
+    if (reducedMotion) {
+      documentTerminal.textContent = documentText;
+      return;
+    }
     if (documentIndex < documentText.length) {
       documentTerminal.textContent = documentText.slice(0, ++documentIndex);
       documentTimer = window.setTimeout(typeDocument, 43);
@@ -457,29 +504,96 @@
       }, 1800);
     }
   };
-  $('#open-document').addEventListener('click', () => runTransition(() => {
+
+  const showDocumentPage = () => {
+    stopPreview();
     home.hidden = true;
     documentPage.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
+    document.title = 'Document 001 — Motion Graphs';
     documentIndex = 0;
     documentTerminal.textContent = '';
     window.clearTimeout(documentTimer);
     typeDocument();
-  }));
-  $('#back-home').addEventListener('click', () => runTransition(() => {
+    documentHeading.focus({ preventScroll: true });
+  };
+
+  const showHomePage = () => {
     documentPage.classList.remove('active');
     home.hidden = false;
     window.clearTimeout(documentTimer);
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    scheduleScrollUpdate();
-  }));
+    documentTimer = null;
+    document.title = originalTitle;
+    window.scrollTo(0, 0);
+    startPreview();
+    cardLink.focus({ preventScroll: true });
+    updateScrollItems();
+  };
 
-  // Respect reduced-motion preference by stopping autonomous loops and particle effects.
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    loop.style.animation = 'none';
-    field.hidden = true;
-    scrollItems.forEach((item) => { item.querySelector('strong').style.opacity = '1'; item.querySelector('strong').style.transform = 'none'; });
+  cardLink.addEventListener('click', (event) => {
+    event.preventDefault();
+    if (location.hash !== '#document') {
+      history.pushState({ motionDocument: true }, '', '#document');
+    }
+    runTransition(showDocumentPage);
+  });
+
+  $('#back-home').addEventListener('click', () => {
+    if (location.hash === '#document' && history.state && history.state.motionDocument) {
+      history.back();
+    } else {
+      history.replaceState(null, '', location.pathname + location.search);
+      runTransition(showHomePage);
+    }
+  });
+
+  window.addEventListener('popstate', () => {
+    if (location.hash === '#document') {
+      if (!documentPage.classList.contains('active')) runTransition(showDocumentPage);
+    } else if (documentPage.classList.contains('active')) {
+      runTransition(showHomePage);
+    }
+  });
+
+  // A direct link to #document opens the document view without requiring a prior card click.
+  if (location.hash === '#document') showDocumentPage();
+
+  const applyMotionPreference = () => {
+    reducedMotion = motionPreference.matches;
+    field.hidden = reducedMotion || ambientToggle.getAttribute('aria-checked') !== 'true';
+    if (reducedMotion) {
+      loopPaused = true;
+      stopScrollFrame();
+      stopTyping();
+      outputText.nodeValue = copy;
+      status.textContent = 'STATIC / REDUCED MOTION';
+      scrollItems.forEach((item) => {
+        item.querySelector('strong').style.opacity = '1';
+        item.querySelector('strong').style.transform = 'none';
+      });
+    } else {
+      outputText.nodeValue = '';
+      loopPaused = true;
+    }
+    syncScrollMotion();
+  };
+
+  if (typeof motionPreference.addEventListener === 'function') {
+    motionPreference.addEventListener('change', applyMotionPreference);
+  } else if (typeof motionPreference.addListener === 'function') {
+    motionPreference.addListener(applyMotionPreference);
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopPreview();
+      window.clearTimeout(documentTimer);
+      documentTimer = null;
+    } else {
+      if (!home.hidden) startPreview();
+      if (documentPage.classList.contains('active')) typeDocument();
+    }
+  });
 })();
 </script>
 </body>
