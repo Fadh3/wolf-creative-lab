@@ -1,23 +1,29 @@
 # Product Direction
 
 ## Brand foundation
-
 - **Brand:** Wolf's Creative Lab (WCL)
 - **Identity:** Hybrid Creative Studio & Portfolio
 - **Tagline:** “Think sharp & intentional.”
 - **Wordmark:** WCL.
-- **Art direction:** Minimalist
-- **Character:** Editorial, clean, professional
+- **Art direction:** Modern Studio — modern, minimal, editorial, precise
+- **Character:** Clean, professional, restrained, creatively distinctive
 - **Audience:** Prospective clients and creative audiences
 
-## Visual language
+## Visual identity
+The current design direction is documented in [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). Key decisions:
+- Heading/display typeface: Geist.
+- Body/interface typeface: Open Sauce.
+- Brand colors: Sage Green, neutral Chalk Dark (not green-tinted), and Cream White.
+- Minimal header with a Light/Dark theme control.
+- Header lockup: WCL. wordmark + wolf emblem.
+- Wolf emblem: recognizable negative-space design, paired with the WCL wordmark.
+- Footer lockup: single-line “Wolf's Creative Lab” with “Wolf's” in Sage Green, “Creative Lab” in off-white, and the emblem.
+- Subtle hero gradients originate from side edges and/or corners and fade inward. No centered circular glow.
+- Typography hierarchy, kerning/tracking, line-height, and spacing require deliberate, precise specification.
 
-The visual identity should feel deliberate, restrained, and editorial. The wolf reference is a subtle geometric emblem and should not dominate the interface. Avoid literal or excessive wolf imagery, claws, teeth, forest motifs, and aggressive predator language.
-
-The emblem may appear in the header and footer. The hero area should use the wordmark/typography without the emblem, as previously decided.
+Exact color values and final emblem artwork remain pending review. The design direction is documented; implementation requires a separately approved visual review.
 
 ## Product identity
-
 WCL combines:
 1. A creative studio presence.
 2. A portfolio that presents selected work.
@@ -26,12 +32,11 @@ WCL combines:
 5. A self-managed publishing system.
 
 ### Manuscript Room
-
 Manuscript Room is a dedicated writing page within WCL. Its first version is intentionally focused on the act of writing, with a quiet editor inspired by the simplicity of Obsidian's writing experience.
 
 Initial product decisions:
 - Plain writing editor with a document title field.
-- Minimal interface consistent with WCL's editorial visual language.
+- Minimal interface consistent with WCL's visual language.
 - No properties sidebar, metadata panels, folder tree, tags, backlinks, graph view, or rich-text toolbar in the initial version.
 - Local browser autosave is the current prototype persistence method.
 - Cloud sync, multi-document management, and publishing integration are later decisions, not assumed features of the current prototype.
@@ -39,13 +44,11 @@ Initial product decisions:
 Manuscript Room is a distinct writing surface. It may later connect to WCL's editorial publishing workflow, but drafting and publishing remain separate actions.
 
 ## Content integrity
-
 Projects such as **Daily Ritual** and **Form & Function** are concept projects / visual studies. They must be identified honestly as concepts and must not be represented as commissioned client work.
 
 Contact information remains placeholder content until real details are supplied.
 
 ## Product requirements
-
 The website owner must be able to manage the website without changing source code for ordinary content operations:
 - Create, edit, duplicate, archive, and delete pages.
 - Start pages from templates or a blank canvas.
@@ -61,9 +64,9 @@ The website owner must be able to manage the website without changing source cod
 The Manuscript Room writing surface should remain lightweight and should not inherit the full complexity of the CMS interface.
 
 ## Design system principles
-
-- Minimal, editorial layout.
-- Consistent spacing, typography, color tokens, and component behavior.
-- Responsive behavior across mobile, tablet, and desktop.
-- Global design tokens with controlled per-page overrides.
+- Follow the direction in docs/DESIGN-SYSTEM.md.
+- Keep spacing, typography, color tokens, and component behavior consistent.
+- Support mobile, tablet, and desktop.
+- Use global design tokens with controlled per-page overrides.
 - Avoid visual decoration that does not serve hierarchy or content.
+- Do not implement or redesign the existing UI without explicit approval of the visual specification.
