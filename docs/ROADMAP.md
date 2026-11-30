@@ -4,6 +4,7 @@
 - [x] Define WCL brand and product direction.
 - [x] Define self-service CMS requirement.
 - [x] Provision Supabase project in Singapore.
+- [x] Define Manuscript Room as a focused WCL writing surface.
 
 ## Stage 1 — CMS database foundation
 - [x] Create membership and role table.
@@ -38,6 +39,16 @@
 - [ ] Portfolio Manager CRUD and galleries.
 - [ ] Navigation Builder.
 - [ ] Site Settings UI.
+
+### Manuscript Room — initial prototype
+- [x] Create a standalone WCL writing page.
+- [x] Add document title and plain-text writing area.
+- [x] Add local browser autosave.
+- [x] Add word and character counts.
+- [x] Apply responsive, minimalist WCL styling.
+- [ ] Integrate the page into the shared WCL navigation/site shell.
+- [ ] Decide and implement multi-document storage.
+- [ ] Evaluate authenticated cloud persistence after the auth foundation is complete.
 
 ## Stage 5 — Public renderer
 - [ ] Render published pages from CMS data.
