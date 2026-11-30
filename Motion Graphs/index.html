@@ -62,7 +62,7 @@
     .toggle-row{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:18px;border:1px solid var(--line);background:transparent;border-radius:3px;transition:background .25s,border-color .25s;cursor:pointer}
     .toggle-row:hover,.toggle-row:focus-visible{background:#91a98c12;border-color:var(--sage);outline:none}
     .motion-feedback-off .toggle-row{transition:none}
-    .motion-feedback-off .toggle-row:hover,.motion-feedback-off .toggle-row:focus-visible{background:transparent;border-color:var(--line)}
+    .motion-feedback-off .toggle-row:hover{background:transparent;border-color:var(--line)}
     .motion-feedback-off .blueprint-card{transition:none}
     .toggle-title{font-size:13px;font-weight:650}.toggle-sub{display:block;color:var(--muted);font-size:11px;margin-top:5px}
     .switch{width:43px;height:24px;border-radius:30px;background:#3a4039;position:relative;transition:background .25s;flex:none}
@@ -266,6 +266,39 @@
     });
   };
 
+  const setScrollPresentation = (staticMode) => {
+    if (staticMode) {
+      scrollWindow.style.height = 'auto';
+      scrollWindow.style.overflow = 'visible';
+      scrollWindow.style.maskImage = 'none';
+      scrollWindow.style.webkitMaskImage = 'none';
+      loop.style.animation = 'none';
+      loop.style.transform = 'none';
+      scrollItems.forEach((item, i) => {
+        item.style.height = 'auto';
+        item.style.minHeight = '0';
+        item.style.paddingTop = '22px';
+        item.style.paddingBottom = '22px';
+        item.style.display = i >= 4 ? 'none' : 'flex';
+      });
+    } else {
+      scrollWindow.style.height = '';
+      scrollWindow.style.overflow = '';
+      scrollWindow.style.maskImage = '';
+      scrollWindow.style.webkitMaskImage = '';
+      loop.style.animation = '';
+      loop.style.transform = '';
+      scrollItems.forEach((item) => {
+        item.style.height = '';
+        item.style.minHeight = '';
+        item.style.paddingTop = '';
+        item.style.paddingBottom = '';
+        item.style.display = '';
+      });
+    }
+    updateScrollItems();
+  };
+
   const stopScrollFrame = () => {
     if (scrollFrame) cancelAnimationFrame(scrollFrame);
     scrollFrame = 0;
@@ -285,6 +318,7 @@
   };
   const syncScrollMotion = () => {
     if (reducedMotion) {
+      setScrollPresentation(true);
       loop.style.animation = 'none';
       loop.classList.add('is-paused');
       pauseButton.disabled = true;
@@ -294,6 +328,7 @@
       updateScrollItems();
       return;
     }
+    setScrollPresentation(false);
     loop.style.animation = '';
     loop.classList.toggle('is-paused', loopPaused || !scrollIsVisible);
     pauseButton.disabled = false;
@@ -482,6 +517,7 @@
     window.setTimeout(() => {
       transition.classList.remove('cover', 'reveal');
       transitioning = false;
+      syncPageWithLocation();
     }, COVER_COMPLETE_MS + REVEAL_COMPLETE_MS);
   };
 
@@ -507,6 +543,8 @@
     }
   };
 
+  let homeScrollY = 0;
+
   const showDocumentPage = () => {
     stopPreview();
     home.hidden = true;
@@ -526,14 +564,22 @@
     window.clearTimeout(documentTimer);
     documentTimer = null;
     document.title = originalTitle;
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: homeScrollY, behavior: 'instant' });
     startPreview();
     cardLink.focus({ preventScroll: true });
     updateScrollItems();
   };
 
+  const syncPageWithLocation = () => {
+    const wantsDocument = location.hash === '#document';
+    const documentIsVisible = documentPage.classList.contains('active');
+    if (wantsDocument && !documentIsVisible) showDocumentPage();
+    else if (!wantsDocument && documentIsVisible) showHomePage();
+  };
+
   cardLink.addEventListener('click', (event) => {
     event.preventDefault();
+    homeScrollY = window.scrollY;
     if (location.hash !== '#document') {
       history.pushState({ motionDocument: true }, '', '#document');
     }
@@ -579,9 +625,13 @@
       direction = 0;
       lastChange = 0;
       loopPaused = true;
+      if (!home.hidden) startPreview();
     }
+    setScrollPresentation(reducedMotion);
     syncScrollMotion();
   };
+
+  if (reducedMotion) applyMotionPreference();
 
   if (typeof motionPreference.addEventListener === 'function') {
     motionPreference.addEventListener('change', applyMotionPreference);
