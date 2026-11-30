@@ -10,7 +10,8 @@ Wolf's Creative Lab is a hybrid creative studio and portfolio platform. This rep
 - CMS core database migration applied.
 - Eight CMS tables and Row Level Security policies verified.
 - Public media bucket `wcl-media` created with authenticated write policies.
-- Admin UI, authentication screens, media library UI, visual page builder, and public CMS renderer are still implementation milestones.
+- **Manuscript Room v0.1** added as a standalone writing page. It supports plain-text drafting, local autosave, and word/character counts.
+- Admin UI, authentication screens, media library UI, visual page builder, and public CMS renderer remain implementation milestones.
 
 ## Product direction
 
@@ -36,9 +37,16 @@ WCL must be independently manageable by its owner through its own admin interfac
 - `docs/ADMIN-ARCHITECTURE.md` — CMS architecture and workflows.
 - `docs/ROADMAP.md` — implementation stages and acceptance criteria.
 - `docs/DATABASE.md` — data model and access rules.
+- `docs/MANUSCRIPT-ROOM.md` — Manuscript Room scope and behavior.
+- `manuscript-room/` — standalone writing page, styles, and local editor logic.
 - `supabase/migrations/` — database migrations.
 - `admin/` — admin application (to be implemented).
-- `scripts/`, `styles/` — public website source (to be integrated).
+
+## Manuscript Room
+
+Open `manuscript-room/index.html` to run the current standalone prototype. Drafts are saved in the current browser's local storage; they are not yet synced to Supabase or shared between devices. The page is not yet connected to the global WCL navigation because the public site shell has not been implemented.
+
+See [docs/MANUSCRIPT-ROOM.md](docs/MANUSCRIPT-ROOM.md).
 
 ## Backend
 
