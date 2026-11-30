@@ -10,7 +10,8 @@ Wolf's Creative Lab is a hybrid creative studio and portfolio platform. This rep
 - CMS core database migration applied.
 - Eight CMS tables and Row Level Security policies verified.
 - Public media bucket `wcl-media` created with authenticated write policies.
-- **Manuscript Room v0.1** added as a standalone writing page. It supports plain-text drafting, local autosave, and word/character counts.
+- WCL public site shell added with a responsive global navigation and editorial homepage.
+- **Manuscript Room v0.1** integrated into the shared WCL navigation. It supports plain-text drafting, local autosave, and word/character counts.
 - Admin UI, authentication screens, media library UI, visual page builder, and public CMS renderer remain implementation milestones.
 
 ## Product direction
@@ -38,13 +39,15 @@ WCL must be independently manageable by its owner through its own admin interfac
 - `docs/ROADMAP.md` — implementation stages and acceptance criteria.
 - `docs/DATABASE.md` — data model and access rules.
 - `docs/MANUSCRIPT-ROOM.md` — Manuscript Room scope and behavior.
-- `manuscript-room/` — standalone writing page, styles, and local editor logic.
+- `index.html` — WCL public homepage and site shell.
+- `assets/css/site.css` and `assets/js/site.js` — shared site styles and navigation behavior.
+- `manuscript-room/` — focused writing page, editor styles, and local editor logic.
 - `supabase/migrations/` — database migrations.
 - `admin/` — admin application (to be implemented).
 
 ## Manuscript Room
 
-Open `manuscript-room/index.html` to run the current standalone prototype. Drafts are saved in the current browser's local storage; they are not yet synced to Supabase or shared between devices. The page is not yet connected to the global WCL navigation because the public site shell has not been implemented.
+Open `index.html` to view the WCL homepage. Manuscript Room is available at `manuscript-room/index.html` and now uses the shared WCL navigation and site stylesheet. Drafts are saved in the current browser's local storage; they are not yet synced to Supabase or shared between devices.
 
 See [docs/MANUSCRIPT-ROOM.md](docs/MANUSCRIPT-ROOM.md).
 
