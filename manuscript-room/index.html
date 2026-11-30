@@ -1,11 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f5">
+  <meta name="theme-color" content="#20211f">
   <meta name="description" content="Manuscript Room — a quiet writing space by Wolf's Creative Lab.">
   <title>Manuscript Room — WCL.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=open-sauce@400,500,600,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/site.css">
   <link rel="stylesheet" href="./styles.css">
   <script src="../assets/js/site.js" defer></script>
@@ -13,52 +17,21 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="wordmark" href="../" aria-label="Wolf's Creative Lab home">WCL<span>.</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
-      <span class="menu-toggle-label">Menu</span><span class="menu-icon" aria-hidden="true"></span>
-    </button>
+    <a class="brand-lockup" href="../" aria-label="Wolf's Creative Lab home"><span class="brand-wordmark">WCL<span>.</span></span><svg class="wolf-emblem" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 5 15 10 20 6 25 10 35 5 33 19 29 31 20 37 11 31 7 19 5 5Zm7 10 3 3 5-4 5 4 3-3-2 11-6 5-6-5-2-11Z"/><path d="m14 19 6 5 6-5M17 28l3-2 3 2" fill="none" stroke="var(--page)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
-      <a href="../#studio">Studio</a>
-      <a href="../#work">Work</a>
-      <a href="../#journal">Journal</a>
-      <a href="./" aria-current="page">Manuscript Room</a>
-      <a class="nav-contact" href="../#contact">Contact <span aria-hidden="true">↗</span></a>
+      <a href="../#work">Work</a><a href="../#capabilities">Capabilities</a><a href="../#about">About</a><a href="./" aria-current="page">Manuscript Room</a><a class="nav-contact" href="../#contact">Contact <span aria-hidden="true">↗</span></a>
     </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme"><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg></button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span class="menu-icon" aria-hidden="true"></span></button>
+    </div>
   </header>
-
-  <main class="workspace">
+  <main class="workspace page-wrap">
     <section class="editor-shell" aria-label="Manuscript editor">
-      <div class="editor-heading">
-        <p class="eyebrow">WRITING SPACE <span> / </span> 001</p>
-        <div class="save-state" id="save-state" role="status" aria-live="polite">
-          <span class="save-dot"></span><span id="save-label">Saved locally</span>
-        </div>
-      </div>
-
-      <input
-        class="document-title"
-        id="document-title"
-        type="text"
-        maxlength="160"
-        placeholder="Untitled manuscript"
-        aria-label="Document title"
-        autocomplete="off"
-      >
-
-      <textarea
-        class="writing-area"
-        id="writing-area"
-        placeholder="Start writing..."
-        aria-label="Manuscript content"
-        spellcheck="true"
-      ></textarea>
-
-      <footer class="editor-footer">
-        <span id="word-count">0 words</span>
-        <span class="footer-divider">·</span>
-        <span id="character-count">0 characters</span>
-        <span class="footer-note">Your writing stays in this browser</span>
-      </footer>
+      <div class="editor-heading"><p class="eyebrow">WRITING SPACE <span>/</span> 001</p><div class="save-state" id="save-state" role="status" aria-live="polite"><span class="save-dot"></span><span id="save-label">Saved locally</span></div></div>
+      <input class="document-title" id="document-title" type="text" maxlength="160" placeholder="Untitled manuscript" aria-label="Document title" autocomplete="off">
+      <textarea class="writing-area" id="writing-area" placeholder="Start writing..." aria-label="Manuscript content" spellcheck="true"></textarea>
+      <footer class="editor-footer"><span id="word-count">0 words</span><span class="footer-divider">·</span><span id="character-count">0 characters</span><span class="footer-note">Your writing stays in this browser</span></footer>
     </section>
   </main>
 </body>
