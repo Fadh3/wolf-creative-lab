@@ -148,7 +148,7 @@ These values are starting points for this prototype, not universal standards. Ad
 ## Accessibility and performance
 
 - The automatic vertical sequence has an explicit pause/resume control.
-- Reduced-motion preference is read through `prefers-reduced-motion`. When enabled, the particle field is hidden, the vertical sequence becomes static, the editorial copy is shown without typing, the document preview is shown without a typing loop, and the page transition is skipped.
+- Reduced-motion preference is read through `prefers-reduced-motion`. When enabled, the particle field is hidden, the vertical sequence becomes static and fully expanded (without a fixed viewport height, fixed row height, or fade mask), the editorial copy is shown without typing, the document preview is shown without a typing loop, and the page transition is skipped.
 - The reduced-motion preference is observed while the page remains open, so a runtime preference change is also handled.
 - The moving text sequence is hidden from assistive technology and represented by one static equivalent sentence.
 - The editorial visual output is hidden from assistive technology and replaced by a static accessible sentence; it is not an always-updating live region.
