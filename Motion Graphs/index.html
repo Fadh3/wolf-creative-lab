@@ -197,18 +197,23 @@
   const root = document.getElementById('motion-playground');
   const $ = (selector) => root.querySelector(selector);
 
-  // Fixed-position micro-blocks: only their color and opacity change.
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reducedMotion = motionPreference.matches;
+
+  // Fixed-position micro-blocks: their positions never change; a diagonal phase offset creates a color/opacity wipe.
   const field = $('#particle-field');
+  field.hidden = reducedMotion;
   let seed = 23;
   const random = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
   for (let i = 0; i < 112; i += 1) {
     const block = document.createElement('i');
     block.className = 'particle';
-    block.style.setProperty('--x', (random() * 98) + '%');
-    block.style.setProperty('--y', (random() * 98) + '%');
+    const x = random() * 98;
+    const y = random() * 98;
+    block.style.setProperty('--x', x + '%');
+    block.style.setProperty('--y', y + '%');
     block.style.setProperty('--size', (3 + random() * 9) + 'px');
-    block.style.setProperty('--duration', (5 + random() * 6) + 's');
-    block.style.setProperty('--delay', (-random() * 11) + 's');
+    block.style.setProperty('--delay', (-((x / 98 * 5.7 + y / 98 * 2.8) % 8.5)) + 's');
     field.appendChild(block);
   }
 
@@ -230,73 +235,167 @@
     if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); runMorph(); }
   });
 
-  // Auto-looping scroll text fades in at the viewport center and fades out outside it.
+  // Scroll-loop opacity is synchronized only while its viewport is visible and motion is allowed.
   const scrollWindow = $('.scroll-window');
   const scrollItems = [...root.querySelectorAll('.scroll-item')];
+  const loop = $('#scroll-loop');
+  const pauseButton = $('#pause-scroll');
+  let loopPaused = reducedMotion;
+  let scrollIsVisible = false;
+  let scrollFrame = 0;
+
   const updateScrollItems = () => {
+    if (reducedMotion) {
+      scrollItems.forEach((item) => {
+        const text = item.querySelector('strong');
+        text.style.opacity = '1';
+        text.style.transform = 'none';
+      });
+      return;
+    }
     const bounds = scrollWindow.getBoundingClientRect();
     const center = bounds.top + bounds.height / 2;
     scrollItems.forEach((item) => {
       const rect = item.getBoundingClientRect();
-      const itemCenter = rect.top + rect.height / 2;
-      const distance = Math.abs(center - itemCenter);
-      const normalized = Math.max(0, 1 - distance / (bounds.height * .48));
-      item.querySelector('strong').style.opacity = String(normalized);
-      item.querySelector('strong').style.transform = 'translateY(' + ((1 - normalized) * 22) + 'px)';
+      const distance = Math.abs(center - (rect.top + rect.height / 2));
+      const opacity = Math.max(0, Math.min(1, 1 - distance / (bounds.height * .48)));
+      const text = item.querySelector('strong');
+      text.style.opacity = String(opacity);
+      text.style.transform = 'translateY(' + ((1 - opacity) * 22) + 'px)';
     });
   };
-  let scrollFrame = 0;
-  const scheduleScrollUpdate = () => {
-    if (scrollFrame) return;
-    scrollFrame = requestAnimationFrame(() => { updateScrollItems(); scrollFrame = 0; });
-  };
-  window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
-  window.addEventListener('resize', scheduleScrollUpdate);
-  const loop = $('#scroll-loop');
-  loop.addEventListener('animationiteration', scheduleScrollUpdate);
-  updateScrollItems();
-  // Recalculate item opacity continuously while the CSS loop moves, even when the page itself is idle.
-  const followAutoScroll = () => { updateScrollItems(); requestAnimationFrame(followAutoScroll); };
-  requestAnimationFrame(followAutoScroll);
 
-  // Direction-aware editorial typing. Scrolling down types; scrolling up deletes.
+  const stopScrollFrame = () => {
+    if (scrollFrame) cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+  };
+  const scrollFrameTick = () => {
+    updateScrollItems();
+    if (scrollIsVisible && !loopPaused && !reducedMotion) {
+      scrollFrame = requestAnimationFrame(scrollFrameTick);
+    } else {
+      scrollFrame = 0;
+    }
+  };
+  const startScrollFrame = () => {
+    if (!scrollFrame && scrollIsVisible && !loopPaused && !reducedMotion) {
+      scrollFrame = requestAnimationFrame(scrollFrameTick);
+    }
+  };
+  const syncScrollMotion = () => {
+    if (reducedMotion) {
+      loop.style.animation = 'none';
+      loop.classList.add('is-paused');
+      pauseButton.disabled = true;
+      pauseButton.setAttribute('aria-pressed', 'true');
+      pauseButton.textContent = 'MOTION DISABLED BY SYSTEM';
+      stopScrollFrame();
+      updateScrollItems();
+      return;
+    }
+    loop.style.animation = '';
+    loop.classList.toggle('is-paused', loopPaused || !scrollIsVisible);
+    pauseButton.disabled = false;
+    pauseButton.setAttribute('aria-pressed', String(loopPaused));
+    pauseButton.textContent = loopPaused ? 'RESUME AUTO MOTION' : 'PAUSE AUTO MOTION';
+    if (scrollIsVisible && !loopPaused) startScrollFrame();
+    else {
+      stopScrollFrame();
+      updateScrollItems();
+    }
+  };
+
+  const scrollObserver = new IntersectionObserver((entries) => {
+    scrollIsVisible = entries.some((entry) => entry.isIntersecting);
+    syncScrollMotion();
+  }, { threshold: 0.01 });
+  scrollObserver.observe(scrollWindow);
+  pauseButton.addEventListener('click', () => {
+    if (reducedMotion) return;
+    loopPaused = !loopPaused;
+    syncScrollMotion();
+  });
+  loop.addEventListener('animationiteration', updateScrollItems);
+  window.addEventListener('resize', updateScrollItems);
+  updateScrollItems();
+
+  // Editorial typing is active only while the editor is visible and the user is scrolling.
   const copy = 'The language of design is never static. It evolves with every movement, every decision, and every interaction.';
   const output = $('#editorial-output');
+  const outputText = document.createTextNode('');
+  const cursor = output.querySelector('.typing-cursor');
+  output.insertBefore(outputText, cursor);
   const status = $('#typing-status');
   let index = 0;
   let direction = 0;
   let lastY = window.scrollY;
   let lastChange = 0;
   let lastTick = 0;
+  let editorialVisible = false;
+  let typingFrame = 0;
+
+  const stopTyping = () => {
+    if (typingFrame) cancelAnimationFrame(typingFrame);
+    typingFrame = 0;
+  };
+  const typingTick = (time) => {
+    if (!editorialVisible || reducedMotion) {
+      typingFrame = 0;
+      return;
+    }
+    if (time - lastChange > 190) {
+      direction = 0;
+      status.textContent = 'READY / SCROLL TO TYPE';
+      typingFrame = 0;
+      return;
+    }
+    if (direction && time - lastTick >= 62) {
+      if (direction > 0 && index < copy.length) index += 1;
+      if (direction < 0 && index > 0) index -= 1;
+      outputText.nodeValue = copy.slice(0, index);
+      lastTick = time;
+      status.textContent = direction > 0 ? 'TYPING / SCROLL DOWN' : 'DELETING / SCROLL UP';
+    }
+    typingFrame = requestAnimationFrame(typingTick);
+  };
+  const startTyping = () => {
+    if (!typingFrame && editorialVisible && !reducedMotion && direction) {
+      typingFrame = requestAnimationFrame(typingTick);
+    }
+  };
+  const editorialObserver = new IntersectionObserver((entries) => {
+    editorialVisible = entries.some((entry) => entry.isIntersecting);
+    if (!editorialVisible) {
+      direction = 0;
+      stopTyping();
+      status.textContent = 'READY / SCROLL TO TYPE';
+    } else if (performance.now() - lastChange < 190) {
+      startTyping();
+    }
+  }, { threshold: 0.12 });
+  editorialObserver.observe($('.editorial-box'));
+
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
     if (Math.abs(y - lastY) > 1) {
       direction = y > lastY ? 1 : -1;
       lastChange = performance.now();
+      if (editorialVisible && !reducedMotion) startTyping();
     }
     lastY = y;
   }, { passive: true });
-  const typeFrame = (time) => {
-    if (time - lastTick > 58) {
-      if (time - lastChange > 180) direction = 0;
-      if (direction > 0 && index < copy.length) index += 1;
-      if (direction < 0 && index > 0) index -= 1;
-      output.textContent = copy.slice(0, index);
-      const cursor = document.createElement('span');
-      cursor.className = 'typing-cursor';
-      cursor.setAttribute('aria-hidden', 'true');
-      output.appendChild(cursor);
-      status.textContent = direction > 0 ? 'TYPING / SCROLL DOWN' : direction < 0 ? 'DELETING / SCROLL UP' : 'READY / SCROLL TO TYPE';
-      lastTick = time;
-    }
-    requestAnimationFrame(typeFrame);
-  };
-  requestAnimationFrame(typeFrame);
 
-  // Accessible toggles with hover and focus states.
+  // Toggles control real interface behavior instead of only changing their visual state.
+  const feedbackToggle = root.querySelector('[data-toggle="feedback"]');
+  const ambientToggle = root.querySelector('[data-toggle="ambient"]');
+  root.classList.toggle('motion-feedback-off', feedbackToggle.getAttribute('aria-checked') !== 'true');
+  field.hidden = reducedMotion || ambientToggle.getAttribute('aria-checked') !== 'true';
   root.querySelectorAll('.toggle-row').forEach((toggle) => {
     toggle.addEventListener('click', () => {
-      toggle.setAttribute('aria-checked', toggle.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+      const enabled = toggle.getAttribute('aria-checked') !== 'true';
+      toggle.setAttribute('aria-checked', String(enabled));
+      if (toggle.dataset.toggle === 'feedback') root.classList.toggle('motion-feedback-off', !enabled);
+      if (toggle.dataset.toggle === 'ambient') field.hidden = reducedMotion || !enabled;
     });
   });
 
