@@ -50,25 +50,34 @@ Admin UI
 - Support categories, cover images, excerpts, and SEO metadata.
 - Can later support long-form stories, novels, and carousel content.
 
-### 6. Portfolio Manager
+### 6. Manuscript Room
+- A focused writing surface within WCL, separate from the CMS dashboard.
+- Initial interface: document title and plain-text editor.
+- Keep WCL's minimalist editorial design language; the editor remains the dominant element.
+- Do not add properties panels, folder trees, tags, backlinks, graph view, or rich-text controls to the initial scope.
+- Current prototype saves one draft to browser local storage and provides word/character counts.
+- Cloud persistence, multiple documents, and transfer into Editorial Lab require separate future implementation decisions.
+
+### 7. Portfolio Manager
 - Manage project title, slug, summary, structured description, category, year, cover, gallery, featured state, and publication status.
 - Preserve honest labels for concept projects and visual studies.
 
-### 7. Navigation Builder
+### 8. Navigation Builder
 - Add, edit, reorder, show/hide, and remove navigation items.
 - Validate internal links and page references.
+- Add Manuscript Room to the public WCL navigation when the shared site shell is implemented.
 
-### 8. Site Settings
+### 9. Site Settings
 - Global identity, logo/emblem assets, typography, color tokens, footer, social links, and SEO defaults.
 - Separate public settings from private operational settings.
 
-### 9. Preview & Publishing
+### 10. Preview & Publishing
 - Draft preview must not expose unpublished content to public visitors.
 - Publish/unpublish actions must be explicit.
 - Public renderer reads published content only.
 - Validate required fields and broken media references before publishing.
 
-### 10. Revision history (later milestone)
+### 11. Revision history (later milestone)
 - Record who changed content and when.
 - Compare versions and restore prior revisions.
 
@@ -86,6 +95,7 @@ The initial database helper functions distinguish membership from admin privileg
 - Postgres owns structured content and relationships.
 - Supabase Storage owns binary media objects.
 - Public website is a renderer, not a separate content source.
+- The current Manuscript Room prototype stores its draft locally in the browser; it does not yet use Supabase.
 
 ## Security
 
